@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Travel — Arzon va goryachiy turlar</title>
+<style>
+  @font-face {
+    font-family: 'Sora';
+    src: local('Sora');
+  }
+
+  :root{
+    --night:        #071227;
+    --night-deep:   #050c1c;
+    --blue-deep:    #16305c;
+    --blue-mid:     #2f5fb8;
+    --blue-accent:  #4d8dff;
+    --gold:         #f6d78b;
+    --gold-soft:    #f6d78b55;
+    --text-hi:      #f6f8ff;
+    --text-lo:      #a9b7d6;
+    --line:         #ffffff1a;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html,body{
+    height:100%;
+    background: var(--night);
+    font-family: 'Segoe UI', 'Inter', -apple-system, sans-serif;
+    overflow-x:hidden;
+  }
+
+  body{
+    position:relative;
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: var(--text-hi);
+    padding: 40px 24px;
+  }
+
+  /* ---------- Ambient sky ---------- */
+  .sky{
+    position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 12%, #1c3a70 0%, transparent 60%),
+      radial-gradient(ellipse 120% 80% at 50% 100%, #0a1830 0%, transparent 55%),
+      linear-gradient(180deg, var(--night-deep) 0%, var(--night) 55%, #0a1730 100%);
+    z-index:0;
+  }
+
+  .stars{
+    position:fixed; inset:0; z-index:0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 10% 20%, #fff, transparent),
+      radial-gradient(1px 1px at 25% 65%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 40% 15%, #cfe0ff, transparent),
+      radial-gradient(1px 1px at 60% 40%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 75% 70%, #fff, transparent),
+      radial-gradient(1px 1px at 85% 25%, #cfe0ff, transparent),
+      radial-gradient(1.5px 1.5px at 92% 55%, #fff, transparent),
+      radial-gradient(1px 1px at 15% 85%, #fff, transparent),
+      radial-gradient(1px 1px at 50% 90%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 5% 50%, #fff, transparent);
+    opacity:.55;
+    animation: twinkle 5s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{ from{opacity:.35;} to{opacity:.7;} }
+
+  .horizon{
+    position:fixed; left:0; right:0; bottom:0; height:38vh; z-index:0;
+    background:
+      repeating-linear-gradient(180deg, #14294f 0px, #14294f 1px, transparent 1px, transparent 7px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 55%);
+    opacity:.5;
+  }
+
+  /* ---------- Card ---------- */
+  .card{
+    position:relative; z-index:2;
+    width:100%; max-width:620px;
+    text-align:center;
+    display:flex; flex-direction:column; align-items:center;
+  }
+
+  /* ---------- Emblem ---------- */
+  .wordmark{
+    font-size: 34px;
+    font-weight:800;
+    letter-spacing:.01em;
+    color: var(--text-hi);
+    margin-bottom:36px;
+  }
+  .wordmark span{ color: var(--blue-accent); }
+
+  /* ---------- Eyebrow ---------- */
+  .eyebrow{
+    display:flex; align-items:center; gap:14px;
+    color: var(--gold);
+    font-size:12px;
+    letter-spacing:.28em;
+    font-weight:600;
+    text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .eyebrow::before, .eyebrow::after{
+    content:'';
+    width:34px; height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .eyebrow::after{ background: linear-gradient(90deg, var(--gold), transparent); }
+
+  /* ---------- Headline ---------- */
+  h1{
+    font-size: clamp(32px, 6vw, 52px);
+    line-height:1.12;
+    font-weight:800;
+    letter-spacing:-0.02em;
+    color: var(--text-hi);
+    margin-bottom:20px;
+  }
+  h1 span{
+    background: linear-gradient(90deg, var(--blue-accent), var(--gold));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  p.sub{
+    font-size:17px;
+    line-height:1.6;
+    color: var(--text-lo);
+    max-width:440px;
+    margin-bottom:14px;
+  }
+
+  /* ---------- chips ---------- */
+  .chips{
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+    margin: 18px 0 30px;
+    max-width: 380px;
+  }
+  .chip{
+    display:flex; align-items:center; gap:7px;
+    padding:9px 16px;
+    border-radius:999px;
+    background: #ffffff0d;
+    border:1px solid var(--line);
+    font-size:13px;
+    color: var(--text-hi);
+    font-weight:600;
+  }
+  .chip .dot{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  /* ---------- arrow ---------- */
+  .arrow{
+    margin: 6px 0 26px;
+    color: var(--blue-accent);
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(6px);} }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:12px;
+    padding:19px 36px;
+    min-height:52px;
+    border-radius:14px;
+    background: #3d7dff;
+    color:#fff;
+    font-size:17px;
+    font-weight:800;
+    text-decoration:none;
+    letter-spacing:.01em;
+    box-shadow: 0 12px 28px -8px #1a3f9edd;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    border:none;
+  }
+  .cta:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px -6px #1a3f9eee;
+    filter:brightness(1.08);
+  }
+  .cta:active{ transform: translateY(0px) scale(.99); }
+  .cta svg{ flex-shrink:0; }
+
+  footer{
+    position:relative; z-index:2;
+    margin-top:56px;
+    font-size:12px;
+    color: #5c6c8f;
+    letter-spacing:.04em;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 640px){
+    body{ padding: 32px 20px; }
+    .wordmark{ font-size: 28px; margin-bottom:28px; }
+    .eyebrow{ font-size:11px; letter-spacing:.22em; gap:10px; margin-bottom:18px; }
+    .eyebrow::before, .eyebrow::after{ width:22px; }
+    h1{ margin-bottom:16px; }
+    p.sub{ font-size:16px; padding:0 4px; }
+    .chips{ margin: 16px 0 26px; gap:8px; }
+    .chip{ padding:8px 14px; font-size:12.5px; }
+    .cta{
+      width:100%;
+      max-width:360px;
+      justify-content:center;
+      padding:17px 24px;
+    }
+    footer{ margin-top:44px; }
+  }
+
+  @media (max-width: 400px){
+    body{ padding: 26px 16px; }
+    .wordmark{ font-size: 24px; margin-bottom:22px; }
+    h1{ font-size: clamp(26px, 9vw, 34px); }
+    p.sub{ font-size:15px; line-height:1.55; max-width:320px; }
+    .chips{ gap:7px; }
+    .chip{ padding:7px 12px; font-size:12px; }
+    .chip .dot{ width:5px; height:5px; }
+    .cta{ font-size:15.5px; padding:16px 20px; gap:10px; }
+    .cta svg{ width:18px; height:18px; }
+  }
+
+  @media (max-height: 640px) and (max-width: 640px){
+    .arrow{ margin: 4px 0 18px; }
+  }
+
+  @supports (padding: max(0px)){
+    body{
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+      padding-bottom: max(32px, env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .rays, .glow, .arrow{ animation:none; }
+    .stars{ animation:none; opacity:.55; }
+  }
+
+  a:focus-visible, .cta:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="sky"></div>
+  <div class="stars"></div>
+  <div class="horizon"></div>
+
+  <main class="card">
+
+    <div class="wordmark">Modern <span>Travel</span></div>
+
+    <div class="eyebrow">Arzon va goryachiy turlar</div>
+
+    <h1>Sayohatga<br><span>tayyormisiz?</span></h1>
+
+    <p class="sub">
+      Eng arzon va goryachiy turlarni birinchilar qatorida Telegram kanalimiz orqali bilib olishingiz mumkin.
+    </p>
+
+    <div class="chips">
+      <div class="chip"><span class="dot"></span> Arzon turlar</div>
+      <div class="chip"><span class="dot"></span> Goryachiy takliflar</div>
+      <div class="chip"><span class="dot"></span> Har kuni yangilanadi</div>
+    </div>
+
+    <div class="arrow">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M4 7L10 13L16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <a class="cta" href="https://t.me/+hRpPzE_ToVllYTRi" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M22 3L2 11.5L9.5 14.5M22 3L18.5 21L9.5 14.5M22 3L9.5 14.5" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      Telegram kanalga o'tish
+    </a>
+
+    <footer>© 2026 Modern Travel</footer>
+
+  </main>
+
+</body>
+</html>
